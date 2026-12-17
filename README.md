@@ -1,2 +1,25 @@
-# quantitative-research-lab
-Quantitative Research Laboratory for statistical modeling and reproducible time-series experiments in Python.
+# Quantitative Research Laboratory
+
+Analyze a dated series locally with Python 3.11+. The bundled six observations are synthetic.
+
+## Quick start on Windows
+
+From the repository folder in PowerShell run
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe lab.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Open reports/sample.png for the chart and reports/sample.json for summary statistics.
+The cleaned series is in data/processed/sample.csv.
+
+## Import historical data
+
+Save one series as data/raw/history.csv with headers date,value and at least three distinct YYYY-MM-DD dates with finite numeric values. Run the same lab.py command with data/raw/history.csv appended. Record the provider, units, date range and adjustments in research. The importer sorts rows and rejects duplicate dates. It leaves gaps unfilled.
+
+Change is the difference from the previous observation. The trailing mean includes the current and two preceding observations. The fitted slope uses elapsed calendar days. These are descriptive statistics. The separate experiment.py compares forecast errors on synthetic data.
+
+Reports with the same input stem are replaced. Local raw CSVs and generated files are ignored by Git. No external feed or account is required.
