@@ -23,3 +23,11 @@ Save one series as data/raw/history.csv with headers date,value and at least thr
 Change is the difference from the previous observation. The trailing mean includes the current and two preceding observations. The fitted slope uses elapsed calendar days. These are descriptive statistics. The separate experiment.py compares forecast errors on synthetic data.
 
 Reports with the same input stem are replaced. Local raw CSVs and generated files are ignored by Git. No external feed or account is required.
+
+## Statistical experiments
+
+Run `python -m experiments.calibration` in your Python environment.
+See [the worked example](research/calibration.md) or copy the [study template](research/template.md).
+Run `python -m unittest discover -s tests -v` to check the calculations and file pipeline.
+The Research checks workflow runs these tests and the example on pushes and pull requests.
+A passing check covers the cases tested. It does not guarantee accuracy for every dataset.
