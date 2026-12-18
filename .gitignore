@@ -1,7 +1,43 @@
+# Local environments and caches
 __pycache__/
+*.py[cod]
 .venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local credentials and settings
 .env*
-data/raw/*.csv
-data/processed/*.csv
-reports/*.png
-reports/*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.local.*
+.netrc
+.npmrc
+private/
+
+# Datasets, generated output, logs and database copies
+data/**
+!data/raw/
+!data/raw/README.md
+!data/processed/
+!data/processed/.gitkeep
+reports/**
+!reports/.gitkeep
+*.csv
+!experiments/sample.csv
+*.xlsx
+*.parquet
+*.sqlite*
+*.db
+*.log
+*.zip
+*.bak
